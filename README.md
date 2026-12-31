@@ -1,36 +1,37 @@
-# LayerLab · 3D 打印工作台
+# LayerLab · 3D 打印在线工作台
 
-**在模型上标出要改的位置，比较不同方案要用多少料，再把试印结果留给下一次修改。**
+**[打开网页工作台](https://layerlab.ki-ki.app/studio/?utm_source=github&utm_medium=referral&utm_campaign=layerlab_studio_web&utm_content=readme_zh)**　·　[试改洞洞板](https://layerlab.ki-ki.app/studio/?utm_source=github&utm_medium=referral&utm_campaign=layerlab_studio_web&utm_content=readme_demo#160x160)　·　[查看 46 秒演示](https://layerlab.ki-ki.app/try/zh-wide.mp4)　·　[English](#english)
 
-[下载 Windows x64 便携版](https://github.com/HangMine/3d-print/releases/download/v2.46.0/LayerLab-Windows-x64-2.46.0.zip) · [首次使用](https://layerlab.ki-ki.app/zh-cn/download/) · [46 秒演示](https://layerlab.ki-ki.app/try/zh-wide.mp4) · [在线改洞洞板](https://layerlab.ki-ki.app/zh-cn/edit/) · [English](#english)
+把模型拖进浏览器，点选要改的位置，用一句话预览修改。再比较切片用料，保存版本，记下试印结果。**免费打开，无需安装或登录。** 网页版使用本机 AI，模型留在当前设备。
 
-Windows x64 · v2.46.0 · 72.1 MiB · 简体中文界面 · 未签名
+## 只改右上角，挂钩还能对得上吗？
 
-## 先试一个常见问题
+打开[这块 160 × 160 mm 的洞洞板](https://layerlab.ki-ki.app/studio/?utm_source=github&utm_medium=referral&utm_campaign=layerlab_studio_web&utm_content=readme_demo#160x160)，试试输入 **“右上角改成 R12，孔距不变”**。点「预览修改」，对照原版，确认同排孔距仍为 40 mm，再保存为新版本。
 
-洞洞板太宽，直接缩放又会改变挂钩孔距。打开[洞洞板生成器](https://layerlab.ki-ki.app/zh-cn/edit/#160x160)，改成需要的宽高，保持同排 40 mm 孔距，免费下载 STL。只想改尺寸，浏览器里就能完成。
+[![LayerLab 网页工作台预览右上角 R12 圆角，改前改后均为 160 × 160 × 5 mm，同排孔距 40 mm](https://layerlab.ki-ki.app/workbench/studio-zh.png)](https://layerlab.ki-ki.app/studio/?utm_source=github&utm_medium=referral&utm_campaign=layerlab_studio_web&utm_content=readme_demo#160x160)
 
-想改右上角的圆角？把 STL 拖进 LayerLab，点选那个位置，选择「标注」，写下“右上角改成 R12，保留孔位”。连接 AI 后发送改动单，预览结果并核对尺寸。原件单独保留。单个网格内部的其他表面无法自动锁定。
+只需改变整块板的宽高，也可以直接用[洞洞板生成器](https://layerlab.ki-ki.app/zh-cn/edit/)下载 STL。
 
-![在洞洞板右上角添加修改要求，准备发给 AI](screenshots/annotate.png)
+## 如果手里只剩 60 克料
 
-## 这卷余料够不够？
+在刚才保存的版本里，点「省料 → 一键省料」。这次保留 3 道壁，把填充率从 20% 调到 10%，估算用料从 **63.2 g 降到 53.9 g**，少约 **14.7%**。按 PLA 每公斤 48 元计算，材料费估算从 3.03 元降到 2.59 元。
 
-例如只剩 70 g，工作台里的螺旋笔筒原设计预计要用 78.86 g。用本机 Bambu Studio 对原件和三个候选方案切片后，均衡版预计用 **65.40 g**，少用 **13.46 g**，外部尺寸不变。按每公斤 48 元计算，单件材料费从 3.79 元降到 3.14 元。
+![同一块板上对比原方案、保守、均衡和轻量四种切片估算](https://layerlab.ki-ki.app/workbench/savings-zh.png)
 
-![螺旋笔筒实机切片，三个方案分别显示耗材、时长与材料费](screenshots/savings.png)
+**这时还不能确定 60 g 够用。** 网页通用 FDM 估算未计支撑、换料和废料。把同一模型交给 Bambu Studio，换用 X2D、0.4 mm 喷嘴、PLA 和纹理 PEI 板的默认配置，本次估算为 68.49 g。两次切片参数不同。打印前请用自己的机型和目标参数重新切片，预留余量，承重件还要试印。
 
-这次使用 X2D、0.4 mm 喷嘴和 PETG。以上为切片估算，未做实物强度测试。壁薄可能影响强度，用料最少的开窗版还可能漏出小物件。不同模型支持的方案有所不同，打印前请按自己的设备重新切片。
+## 换成自己的模型
 
-## 打印后，记下哪个孔最合适
+1. 导入 STL、3MF、OBJ 或 GLB。先选位置，再试「这里打直径 6 深 2 的盲孔」。本机 AI 每次处理一种支持的几何操作。
+2. 对照改动，保存版本。按需比较切片、导出模型。在「试印」里把松紧和实测值留给这个版本。
+3. 作品保存在当前浏览器。换设备或清理数据前请导出 `.layerlab` 备份。使用统计默认关闭，可在工作台的帮助里随时调整。
 
-打开内置「三孔配合试片」，从「准备打印」下载试印包。先读[间隙试印指南](https://layerlab.ki-ki.app/zh-cn/guides/fit-clearance/)，再把实测直径、贴床面和顶面的松紧分别记在这个版本里。下次改件时就有实物依据。
+[间隙试印指南](https://layerlab.ki-ki.app/zh-cn/guides/fit-clearance/)　·　[打印指南](https://layerlab.ki-ki.app/zh-cn/guides/)　·　[估算耗材成本](https://layerlab.ki-ki.app/zh-cn/filament/)
 
-![三孔配合试片的记录页，三个孔可以分别记录测量值与配合手感](screenshots/trial.png)
+<details>
+<summary>需要连接 Bambu Studio 或自己的 AI 服务？查看 Windows x64 便携版 v2.46.0</summary>
 
-[查看全部指南](https://layerlab.ki-ki.app/zh-cn/guides/) · [估算余料和成本](https://layerlab.ki-ki.app/zh-cn/filament/) · [查看洞洞板省料案例](https://layerlab.ki-ki.app/zh-cn/try/)
-
-## 开始使用
+**简体中文界面 · 72.1 MiB · 未签名**
 
 1. 从 [GitHub Release](https://github.com/HangMine/3d-print/releases/tag/v2.46.0) 下载 **`LayerLab-Windows-x64-2.46.0.zip`**。核对[官网提供的 SHA-256](https://layerlab.ki-ki.app/zh-cn/download/#checksum)。当前便携版未做 Windows 代码签名，校验不一致请勿运行。
 2. 用「全部解压」保留完整文件夹，双击 `LayerLab.exe`。本机工作台会在默认浏览器中打开，无需另装 Node.js。
@@ -40,14 +41,22 @@ Windows x64 · v2.46.0 · 72.1 MiB · 简体中文界面 · 未签名
 
 **作品保存**　默认保存在 `%LOCALAPPDATA%\LayerLab\workspace`。升级前请备份作品。关闭浏览器标签页不会自动停止本机服务。网页示例链接注册和旧工作区关联都是可选操作，见包内 `START.txt`。
 
+</details>
+
 ## English
 
-LayerLab is a Windows x64 workbench for 3D printing. Mark a change on a model, preview AI-assisted edits, compare sliced filament estimates and record how a test print fits. The desktop interface is in Simplified Chinese.
+**[Open LayerLab Studio in your browser](https://layerlab.ki-ki.app/studio/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=layerlab_studio_web&utm_content=readme_en)** · [Watch the demo](https://layerlab.ki-ki.app/try/en-wide.mp4) · [Size a pegboard](https://layerlab.ki-ki.app/en/edit/)
 
-[Windows download and setup](https://layerlab.ki-ki.app/en/download/) · [Watch the demo](https://layerlab.ki-ki.app/try/en-wide.mp4) · [Try the pegboard generator](https://layerlab.ki-ki.app/en/edit/) · [See the slicing example](https://layerlab.ki-ki.app/en/try/)
+Mark a spot, preview an edit with on-device AI, compare filament estimates and record test prints. No installation or sign-in required. Import STL, 3MF, OBJ or GLB. Models stay on your device. Back up your work as a `.layerlab` file before switching browsers.
 
-Extract the entire ZIP and open `LayerLab.exe`. No separate Node.js installation is needed. Viewing and marking up models works without AI. AI edits send relevant instructions and model context to your chosen provider. Slice comparisons require Bambu Studio with matching local profiles. The portable build is unsigned. Check the SHA-256 before running it.
+Try **“Round the top right to R12”** on the 160 × 160 mm pegboard. Check the 40 mm slot pitch and save the revision. In **Save → Compare savings**, the same board at three walls went from an estimated **63.2 g to 53.9 g** when infill dropped from 20% to 10%. These generic FDM estimates exclude supports, material changes and waste. Re-slice for your printer and check strength with a test print.
+
+[![Previewing a corner edit in LayerLab Studio](https://layerlab.ki-ki.app/workbench/studio-en.png)](https://layerlab.ki-ki.app/studio/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=layerlab_studio_web&utm_content=readme_en)
+
+[Compare the four estimates](https://layerlab.ki-ki.app/workbench/savings-en.png) · [Windows v2.46.0 and Bambu Studio setup](https://layerlab.ki-ki.app/en/download/)
+
+The optional Windows release has a Simplified Chinese interface and is unsigned. Verify the SHA-256 before opening it. Desktop AI requests send the relevant instructions and model context to the provider you connect.
 
 ---
 
-本仓库用于产品介绍和版本下载，工作台源码暂未公开。GitHub 自动生成的 Source code 压缩包仅包含本仓库的公开资料。请下载以 `LayerLab-Windows-x64-` 开头的 ZIP。第三方组件和示例的许可见发行包内的说明。
+此仓库用于产品介绍和已发布版本下载，工作台源码暂未公开。GitHub 自动生成的 Source code 压缩包仅含公开资料。需要 Windows 版时，请下载以 `LayerLab-Windows-x64-` 开头的 ZIP。第三方组件和示例的许可见发行包内的说明。
